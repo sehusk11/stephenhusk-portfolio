@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Strategy - Stephen Husk</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #050505; color: #ededed; overflow-x: hidden; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        
+        /* Timeline styling */
+        .strategy-node { 
+            border-left: 1px solid #333; 
+            padding-left: 3rem; 
+            padding-bottom: 4rem; 
+            margin-left: 1rem;
+            position: relative; 
+        }
+        .strategy-node:last-child { border-left: none; }
+        .strategy-node::before { 
+            content: ''; 
+            position: absolute; 
+            left: -5px; 
+            top: 0; 
+            width: 9px; 
+            height: 9px; 
+            background: #3b82f6; 
+            border-radius: 50%; 
+            box-shadow: 0 0 10px #3b82f6;
+        }
+
+        /* The Faded Distribution Background */
+        .dist-bg {
+            position: absolute;
+            top: 15%;
+            left: -10%;
+            width: 70%;
+            height: 500px;
+            z-index: -1;
+            opacity: 0.12;
+            pointer-events: none;
+            transform: rotate(-5deg); /* Slight tilt for style */
+        }
+    </style>
+</head>
+<body class="p-8 md:p-24 relative">
+
+    <div class="dist-bg">
+        <svg viewBox="0 0 800 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,380 L150,380 C250,380 300,50 400,50 C500,50 550,380 650,380 L800,380" fill="#3b82f6" fill-opacity="0.2"/>
+            <path d="M0,380 L150,380 C250,380 300,50 400,50 C500,50 550,380 650,380 L800,380" stroke="#3b82f6" stroke-width="2" fill="none"/>
+            <line x1="400" y1="50" x2="400" y2="380" stroke="#3b82f6" stroke-width="1" stroke-dasharray="6,4" opacity="0.6"/>
+        </svg>
+    </div>
+
+    <nav class="flex justify-between items-center mb-24 max-w-4xl mx-auto">
+        <a href="index.html" class="mono text-sm tracking-widest uppercase hover:text-blue-500 transition-colors flex items-center gap-2">
+            <span>&larr;</span> Back to Portfolio
+        </a>
+    </nav>
+
+    <main class="max-w-4xl mx-auto relative">
+        <header class="mb-24">
+            <h1 class="text-5xl font-light mb-6">The Analytics <span class="text-blue-500">Approach</span></h1>
+            <p class="text-xl text-gray-400 max-w-2xl leading-relaxed">
+                Transforming data environments into engines for enterprise growth. My methodology shifts focus from "order-taking" to product-centric value generation.
+            </p>
+        </header>
+
+        <section>
+            
+            <div class="strategy-node">
+                <span class="mono text-xs text-blue-500 mb-2 block">01 / DEVELOPMENT</span>
+                <h2 class="text-2xl mb-4 font-semibold text-white">Analytics as a Product</h2>
+                <p class="text-gray-400 leading-relaxed max-w-2xl">
+                    Shifting the focus from "data availability" to "user outcome." By utilizing core customer use cases to drive development, we ensure every dashboard and pipeline solves a specific business problem. This user-centric approach was the primary driver behind the <strong>500% increase</strong> in BI platform adoption.
+                </p>
+            </div>
+
+            <div class="strategy-node">
+                <span class="mono text-xs text-blue-500 mb-2 block">02 / BUSINESS VALUE</span>
+                <h2 class="text-2xl mb-4 font-semibold text-white">Insight Monetization</h2>
+                <p class="text-gray-400 leading-relaxed max-w-2xl">
+                    Treating analytics as a revenue generator, not just a cost center. By packaging data insights into tiered, value-add offerings, we unlock new revenue streams—proven by generating <strong>$1M+ in new revenue</strong> in the first year alone.
+                </p>
+            </div>
+
+            <div class="strategy-node">
+                <span class="mono text-xs text-blue-500 mb-2 block">03 / TEAM STRUCTURE</span>
+                <h2 class="text-2xl mb-4 font-semibold text-white">Center of Excellence (CoE) Model</h2>
+                <p class="text-gray-400 leading-relaxed max-w-2xl">
+                    Moving beyond the traditional service-desk model. By aligning engineers, data scientists, and BI developers under a product-focused mandate, we eliminate silos and deliver scalable solutions rather than ad-hoc reports. This structure ensures consistency and high-velocity delivery.
+                </p>
+            </div>
+
+        </section>
+    </main>
+</body>
+</html>
