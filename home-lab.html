@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home Lab — Stephen Husk</title>
+  <meta name="description" content="Self-hosted AI Grocery Assistant and Family Chores app built and operated on a personal Linux home server by Stephen Husk.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">Stephen Husk</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="network-design.html">Network Design</a>
+        <a href="fleet-tours.html">Fleet &amp; Tours</a>
+        <a href="qlik-mcp.html">Qlik + MCP</a>
+        <a href="weather-risk.html">Weather Risk</a>
+        <a href="home-lab.html" class="active">Home Lab</a>
+        <a href="mailto:sehusk11@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Clean Plain Intro (No Technical Noise at Top) -->
+    <section class="band" style="padding: 36px 0;">
+      <div class="container">
+        <p class="kicker">Personal Engineering</p>
+        <h1>Home Lab &amp; Household Apps</h1>
+        <p class="lead">
+          Two apps I built and run daily on my home server to automate weekly grocery shopping and manage household chores and allowance.
+        </p>
+      </div>
+    </section>
+
+    <!-- App 1 FIRST: AI Grocery Assistant (Video + Plain Summary on Top, Technical Details Below) -->
+    <section class="band band-subtle" id="grocery">
+      <div class="container">
+        <div class="case-head">
+          <div>
+            <p class="kicker">App 01 · Grocery Automation</p>
+            <h2>AI Grocery Assistant &amp; Price Tracker</h2>
+            <p class="case-sub">
+              Update your grocery list with AI, automatically search the store for matching items, review ranked choices on your phone, and fill the actual cart.
+            </p>
+          </div>
+        </div>
+
+        <div class="video-frame" style="margin-top: 20px;" data-video-cues='[{"t":0,"text":"Use AI to update your grocery list."},{"t":11,"text":"Chrome extension searches for potential items, giving the user choices (5x)."},{"t":22,"text":"Review AI-ranked matches."},{"t":43,"text":"Extension fills the actual cart by selected SKU (5x)."},{"t":60,"text":"Other features: recipe quick-add and selection preferences (e.g. avoid gluten or store brand)."}]'>
+          <video controls preload="metadata">
+            <source src="assets/video/grocery-cart-demo.mp4" type="video/mp4">
+          </video>
+          <div class="caption-bar">
+            <div class="caption-live"><span class="caption-time">0:00</span><span class="caption-text">Use AI to update your grocery list.</span></div>
+            <div class="caption-steps" aria-label="Jump to step"></div>
+          </div>
+        </div>
+
+        <!-- Architecture & Technical Details Below -->
+        <div class="figure-box">
+          <svg viewBox="0 0 1060 210" role="img" aria-labelledby="groc-title groc-desc" style="min-width: 720px;">
+            <title id="groc-title">AI Grocery Assistant and Price History Pipeline</title>
+            <desc id="groc-desc">Four-stage pipeline from household grocery list and rules to Chrome MV3 selective harvesting, Gemini 2.5 Flash candidate ranking and mobile swipe review, and dual output to automated cart population plus SQLite product_history price tracking.</desc>
+            <defs>
+              <marker id="gr-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1b60ad"/></marker>
+              <marker id="gr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#176b56"/></marker>
+            </defs>
+
+            <text x="16" y="24" font-size="12" font-weight="700" fill="#154d8a" letter-spacing="0.8">GROCERY LIST &rarr; EXTENSION HARVEST &rarr; GEMINI RANKING &rarr; CART + PRICE HISTORY</text>
+
+            <rect x="16" y="50" width="215" height="136" rx="6" fill="#f6f9fc" stroke="#c2d2e4" stroke-width="1.5"/>
+            <text x="123" y="84" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f2137">1. Household List</text>
+            <text x="123" y="108" text-anchor="middle" font-size="12.5" fill="#3e5268">Custom search hints</text>
+            <text x="123" y="128" text-anchor="middle" font-size="12.5" fill="#3e5268">Brand &amp; size rules</text>
+            <text x="123" y="148" text-anchor="middle" font-size="12.5" fill="#3e5268">Pinned favorite SKUs</text>
+
+            <path d="M233 118 H268" fill="none" stroke="#1b60ad" stroke-width="2.2" marker-end="url(#gr-arr)"/>
+
+            <rect x="272" y="50" width="225" height="136" rx="6" fill="#ffffff" stroke="#1b60ad" stroke-width="1.5"/>
+            <text x="384" y="84" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0d2b4e">2. Chrome MV3 Ext</text>
+            <text x="384" y="108" text-anchor="middle" font-size="12.5" fill="#3e5268">Selective unharvested sync</text>
+            <text x="384" y="128" text-anchor="middle" font-size="12.5" fill="#3e5268">Human-paced request timing</text>
+            <text x="384" y="148" text-anchor="middle" font-size="12.5" fill="#3e5268">Extracts price, size &amp; sale</text>
+
+            <path d="M499 118 H534" fill="none" stroke="#1b60ad" stroke-width="2.2" marker-end="url(#gr-arr)"/>
+
+            <rect x="538" y="50" width="230" height="136" rx="6" fill="#eef4fb" stroke="#b8cde4" stroke-width="1.5"/>
+            <text x="653" y="84" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0d2b4e">3. Gemini 2.5 Flash</text>
+            <text x="653" y="108" text-anchor="middle" font-size="12.5" fill="#3e5268">Ranks candidate matches</text>
+            <text x="653" y="128" text-anchor="middle" font-size="12.5" fill="#3e5268">Cleans titles &amp; unit tags</text>
+            <text x="653" y="148" text-anchor="middle" font-size="12.5" fill="#3e5268">Mobile swipe confirmation</text>
+
+            <path d="M770 92 H812" fill="none" stroke="#1b60ad" stroke-width="2.2" marker-end="url(#gr-arr)"/>
+            <path d="M770 144 H812" fill="none" stroke="#176b56" stroke-width="2.2" marker-end="url(#gr-teal)"/>
+
+            <rect x="816" y="50" width="228" height="62" rx="6" fill="#ffffff" stroke="#c2d2e4" stroke-width="1.5"/>
+            <text x="930" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="#0f2137">Automated Store Cart</text>
+            <text x="930" y="97" text-anchor="middle" font-size="12" fill="#667b91">Adds confirmed SKUs</text>
+
+            <rect x="816" y="124" width="228" height="62" rx="6" fill="#eef7f4" stroke="#b8dccf" stroke-width="1.5"/>
+            <text x="930" y="151" text-anchor="middle" font-size="14" font-weight="700" fill="#176b56">SQLite Price History</text>
+            <text x="930" y="171" text-anchor="middle" font-size="12" fill="#3e5268">Indexed (sku, createdAt)</text>
+          </svg>
+        </div>
+
+        <div class="cols-2 case-section">
+          <div class="col-block">
+            <h3>Browser Automation &amp; AI Matching</h3>
+            <ul class="clean-list">
+              <li><strong>Chrome Extension (Manifest v3):</strong> Runs selective searches for unharvested items with human-paced delays, extracts candidates, and populates the store cart by SKU.</li>
+              <li><strong>Gemini 2.5 Flash Ranking:</strong> Applies household rules (brand preferences, gluten/organic constraints, unit sizing) to rank candidates and surface sale badges.</li>
+              <li><strong>Mobile Review UI:</strong> Touch-friendly swipeable review cards with cleaned product titles, extracted unit sizes, recipe quick-add, and pinned staple favorites.</li>
+            </ul>
+          </div>
+          <div class="col-block">
+            <h3>Price History &amp; Hosting</h3>
+            <ul class="clean-list">
+              <li><strong>SQLite Time-Series Table:</strong> Node.js 24 native <code>node:sqlite</code> in WAL mode records every harvested SKU (price, sale flag, size, timestamp) into <code>product_history</code> indexed on <code>(sku, createdAt)</code>.</li>
+              <li><strong>Self-Hosted &amp; Private:</strong> Runs as a local Express service on an Ubuntu home server behind UFW + Tailscale with zero public ports exposed.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- App 2 SECOND: Family Chores (Video + Plain Summary on Top, Technical Details Below) -->
+    <section class="band" id="chores">
+      <div class="container">
+        <div class="case-head">
+          <div>
+            <p class="kicker">App 02 · Household Operations</p>
+            <h2>Family Chores &amp; Allowance Ledger</h2>
+            <p class="case-sub">
+              Kids complete step-by-step chores to earn skill badges and allowance; parents review submissions and track balances in a built-in family bank.
+            </p>
+          </div>
+        </div>
+
+        <div class="video-frame" style="margin-top: 20px;" data-video-cues='[{"t":0,"text":"Kid view — active chores and skill XP badges."},{"t":11,"text":"Parent view — reviewing chores and creating a new job."},{"t":27,"text":"Bank tab — transaction ledger and weekly payday schedule."}]'>
+          <video controls preload="metadata">
+            <source src="assets/video/chores-demo.mp4" type="video/mp4">
+          </video>
+          <div class="caption-bar">
+            <div class="caption-live"><span class="caption-time">0:00</span><span class="caption-text">Kid view — active chores and skill XP badges.</span></div>
+            <div class="caption-steps" aria-label="Jump to step"></div>
+          </div>
+        </div>
+
+        <!-- Architecture & Technical Details Below -->
+        <div class="figure-box">
+          <svg viewBox="0 0 1060 220" role="img" aria-labelledby="chores-title chores-desc" style="min-width: 720px;">
+            <title id="chores-title">Family Chores Sequential Job Chain and Immutable Ledger Flow</title>
+            <desc id="chores-desc">Diagram showing ordered job steps with predecessor locks, parent approval transition check, and atomic writes to the integer-cents transaction ledger and 4-tier skill XP progression.</desc>
+            <defs>
+              <marker id="ch-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1b60ad"/></marker>
+              <marker id="ch-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#176b56"/></marker>
+            </defs>
+
+            <text x="16" y="24" font-size="12" font-weight="700" fill="#154d8a" letter-spacing="0.8">SEQUENTIAL JOB CHAIN &rarr; PARENT APPROVAL &rarr; IMMUTABLE LEDGER</text>
+
+            <rect x="16" y="48" width="210" height="148" rx="6" fill="#f6f9fc" stroke="#c2d2e4" stroke-width="1.5"/>
+            <text x="34" y="76" font-size="14" font-weight="700" fill="#0f2137">1. Job Sequence</text>
+            <rect x="34" y="90" width="174" height="26" rx="4" fill="#e5effa"/>
+            <text x="46" y="108" font-size="12.5" font-weight="600" fill="#154d8a">Step 0 · Approved</text>
+            <rect x="34" y="122" width="174" height="26" rx="4" fill="#ffffff" stroke="#c2d2e4"/>
+            <text x="46" y="140" font-size="12.5" font-weight="600" fill="#0f2137">Step 1 · Needs review</text>
+            <rect x="34" y="154" width="174" height="26" rx="4" fill="#f1f5f9" stroke="#dce5f0"/>
+            <text x="46" y="172" font-size="12.5" fill="#667b91">Step 2 · Locked</text>
+
+            <path d="M228 122 H276" fill="none" stroke="#1b60ad" stroke-width="2.2" marker-end="url(#ch-arr)"/>
+
+            <rect x="280" y="64" width="230" height="116" rx="6" fill="#ffffff" stroke="#1b60ad" stroke-width="1.5"/>
+            <text x="395" y="96" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0d2b4e">2. Parent Review API</text>
+            <text x="395" y="120" text-anchor="middle" font-size="12.5" fill="#3e5268">Zod schema + role guard</text>
+            <text x="395" y="140" text-anchor="middle" font-size="12.5" fill="#3e5268">Transition check (no dupes)</text>
+            <text x="395" y="160" text-anchor="middle" font-size="12" fill="#667b91">Reject &rarr; cascades downstream reset</text>
+
+            <path d="M512 100 H576" fill="none" stroke="#1b60ad" stroke-width="2.2" marker-end="url(#ch-arr)"/>
+            <path d="M512 144 H576" fill="none" stroke="#176b56" stroke-width="2.2" marker-end="url(#ch-teal)"/>
+
+            <rect x="580" y="48" width="464" height="66" rx="6" fill="#eef4fb" stroke="#b8cde4" stroke-width="1.5"/>
+            <text x="600" y="75" font-size="14" font-weight="700" fill="#0d2b4e">SQLite Transaction Ledger (Integer Cents)</text>
+            <text x="600" y="97" font-size="12.5" fill="#3e5268">CHORE · ALLOWANCE · PAYOUT · ADJUSTMENT — balances derived dynamically on read</text>
+
+            <rect x="580" y="130" width="464" height="66" rx="6" fill="#eef7f4" stroke="#b8dccf" stroke-width="1.5"/>
+            <text x="600" y="157" font-size="14" font-weight="700" fill="#176b56">Skill XP &amp; Medal Ranks (9 Household Skills)</text>
+            <text x="600" y="179" font-size="12.5" fill="#3e5268">Apprentice (10) &rarr; Journeyman (20) &rarr; Expert (30) &rarr; Master (40+ XP)</text>
+          </svg>
+        </div>
+
+        <div class="cols-2 case-section">
+          <div class="col-block">
+            <h3>Ledger &amp; Workflow Integrity</h3>
+            <ul class="clean-list">
+              <li><strong>Immutable Transaction Ledger:</strong> Built in Next.js 16 + Prisma + SQLite (WAL) with an append-only <code>Transaction</code> ledger stored in <strong>integer cents</strong>; balances calculate dynamically on read.</li>
+              <li><strong>Sequential Job Chains:</strong> Ordered predecessor locks prevent out-of-order submissions, and parent rejections automatically cascade resets downstream.</li>
+              <li><strong>Idempotent Payouts:</strong> State-transition checks verify pending &rarr; approved transitions before crediting the ledger or awarding XP.</li>
+            </ul>
+          </div>
+          <div class="col-block">
+            <h3>Payday Automation &amp; Guardrails</h3>
+            <ul class="clean-list">
+              <li><strong>DST-Safe Weekly Payday:</strong> Configurable payday compares midnight date boundaries to post weekly allowance without timezone drift.</li>
+              <li><strong>4-Tier Skill XP Medals:</strong> Tracks XP across 9 household skills (Apprentice &rarr; Master) with server-side Zod validation and child-update authorization guards.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-subtle" style="padding: 28px 0;">
+      <div class="container page-nav">
+        <a class="nav-btn" href="weather-risk.html">&larr; Weather Risk</a>
+        <a class="nav-btn" href="index.html">Overview &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>Stephen Husk</strong> · West Chester / Hamilton, OH</span>
+      <span><a href="mailto:sehusk11@gmail.com">sehusk11@gmail.com</a> · <a href="index.html">Overview</a> · <a href="network-design.html">Network Design</a> · <a href="fleet-tours.html">Fleet &amp; Tours</a> · <a href="qlik-mcp.html">Qlik + MCP</a> · <a href="weather-risk.html">Weather Risk</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

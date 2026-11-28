@@ -1,137 +1,236 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stephen Husk - Director of Data Services</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', sans-serif; background-color: #050505; color: #ededed; scroll-behavior: smooth; overflow-x: hidden; }
-        .mono { font-family: 'JetBrains Mono', monospace; }
-        /* Glass card effect for portfolio items */
-        .glass-card { 
-            background: rgba(255, 255, 255, 0.02); 
-            border: 1px solid rgba(255, 255, 255, 0.05); 
-            backdrop-filter: blur(10px); 
-            transition: all 0.4s ease; 
-        }
-        .glass-card:hover { 
-            border-color: #3b82f6; 
-            background: rgba(59, 130, 246, 0.03); 
-            transform: translateY(-4px); 
-        }
-        
-        /* The Faded Background Chart */
-        .chart-bg {
-            position: absolute;
-            top: 10%;
-            right: -5%;
-            width: 60%;
-            height: 400px;
-            z-index: -1;
-            opacity: 0.15;
-            pointer-events: none;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stephen Husk — Supply Chain Analytics &amp; Optimization</title>
+  <meta name="description" content="Supply chain network optimization, fleet routing, enterprise BI, and governed natural language analytics work by Stephen Husk.">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body class="p-8 md:p-24 relative">
-
-    <div class="chart-bg">
-        <svg viewBox="0 0 800 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0,250 Q200,150 400,280 T800,100 L800,150 Q600,330 400,330 T0,300 Z" fill="#3b82f6" fill-opacity="0.3"/>
-            <path d="M0,275 Q200,175 400,305 T800,125" stroke="#3b82f6" stroke-width="2" fill="none" stroke-dasharray="8,4"/>
-        </svg>
+<body>
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">Stephen Husk</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" class="active">Overview</a>
+        <a href="network-design.html">Network Design</a>
+        <a href="fleet-tours.html">Fleet &amp; Tours</a>
+        <a href="qlik-mcp.html">Qlik + MCP</a>
+        <a href="weather-risk.html">Weather Risk</a>
+        <a href="home-lab.html">Home Lab</a>
+        <a href="mailto:sehusk11@gmail.com">Contact</a>
+      </nav>
     </div>
+  </header>
 
-    <nav class="flex justify-between items-center mb-32 max-w-6xl mx-auto">
-        <span class="mono text-sm tracking-widest uppercase text-blue-500 font-semibold">Stephen Husk</span>
-        <div class="space-x-8 text-sm opacity-60">
-            <a href="strategy.html" class="hover:text-blue-500 transition-colors">Strategy</a>
-            <a href="#outputs" class="hover:text-blue-500 transition-colors">Outputs</a>
-            <a href="#leadership" class="hover:text-blue-500 transition-colors">Thought Leadership</a>
-            <a href="mailto:sehusk11@gmail.com" class="hover:text-blue-500 transition-colors">Contact</a>
+  <main>
+    <!-- Hero & Metric Strip -->
+    <section class="band">
+      <div class="container">
+        <p class="kicker">Director, Data Services · Supply Chain &amp; Logistics Analytics</p>
+        <h1>Stephen Husk</h1>
+        <p class="lead">
+          8+ years in freight and supply chain analytics—network design, fleet and tour routing, enterprise BI platforms, and governed natural language analytics.
+        </p>
+
+        <div class="metric-strip" aria-label="Career impact">
+          <div class="metric-item">
+            <span class="metric-val">$4B+</span>
+            <span class="metric-label">Freight Under Management</span>
+            <span class="metric-sub">Across 80+ enterprise shippers</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-val">$4M+</span>
+            <span class="metric-label">Annual Customer Savings</span>
+            <span class="metric-sub">Network &amp; fleet optimization</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-val">500%</span>
+            <span class="metric-label">BI Adoption Growth</span>
+            <span class="metric-sub">Plus $1M+ Year-1 data product ARR</span>
+          </div>
         </div>
-    </nav>
 
-    <main class="max-w-6xl mx-auto relative">
-        <header class="mb-40">
-            <h1 class="text-5xl md:text-8xl font-light leading-tight mb-10 tracking-tighter">
-                Director of <br/><span class="text-blue-500 italic">Data Services</span>
-            </h1>
-            <p class="text-xl text-gray-400 max-w-3xl leading-relaxed">
-                Driving revenue growth through data monetization and leading product-centric teams. 
-                Expert in harmonizing complex supply chain models to deliver multi-million dollar customer savings.
+        <!-- 30-Second Looping Portfolio Teaser Reel -->
+        <div class="case-section">
+          <div class="video-frame">
+            <video autoplay muted loop playsinline controls preload="auto">
+              <source src="assets/video/portfolio-reel.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work -->
+    <section class="band band-subtle" id="work">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Selected Work</p>
+            <h2>Case Studies &amp; Architectures</h2>
+          </div>
+        </div>
+
+        <div class="work-grid">
+          <a class="work-item" href="network-design.html">
+            <div>
+              <div class="work-top">
+                <span class="work-cat">Network Optimization</span>
+                <span class="work-impact">$1.7M–$2.5M / yr</span>
+              </div>
+              <h3>National Bakery &amp; CPG Network Redesign</h3>
+              <p>
+                Modeled 28 greenfield and 8 brownfield scenarios in Supply Chain Guru to stop double-handling 34,000 pallets/year between plants and cold storage.
+              </p>
+            </div>
+            <div class="work-foot">
+              <span class="work-stats">34K pallets cut · $1.6M DC consolidation</span>
+              <span class="work-arrow">View study &rarr;</span>
+            </div>
+          </a>
+
+          <a class="work-item" href="fleet-tours.html">
+            <div>
+              <div class="work-top">
+                <span class="work-cat">Fleet &amp; Tour Routing</span>
+                <span class="work-impact">-42.3% cost</span>
+              </div>
+              <h3>Regional Beverage Fleet &amp; Tour Optimization</h3>
+              <p>
+                Evaluated 11 routing and fleet-sizing models across 2,381 orders in a 200-mile radius. Highway-corridor grouping beat distance-only clustering.
+              </p>
+            </div>
+            <div class="work-foot">
+              <span class="work-stats">$487K &rarr; $281K · 37% &rarr; 94% tour share</span>
+              <span class="work-arrow">View study &rarr;</span>
+            </div>
+          </a>
+
+          <a class="work-item" href="qlik-mcp.html">
+            <div>
+              <div class="work-top">
+                <span class="work-cat">AI + BI Architecture</span>
+                <span class="work-impact">500% adoption · $0 tokens</span>
+              </div>
+              <h3>Governed Natural Language Analytics via MCP</h3>
+              <p>
+                A local MCP connects the user's AI tool to Qlik using their existing signed-in session. Each app provides its own context layer: fields, definitions, measures, and a constitution.
+              </p>
+            </div>
+            <div class="work-foot">
+              <span class="work-stats">2 live demos · Architecture · Deployment</span>
+              <span class="work-arrow">View architecture &rarr;</span>
+            </div>
+          </a>
+
+          <a class="work-item" href="weather-risk.html">
+            <div>
+              <div class="work-top">
+                <span class="work-cat">Risk Intelligence</span>
+                <span class="work-impact">~100K shipments / hr</span>
+              </div>
+              <h3>Proactive Weather Impact &amp; Shipment Risk Engine</h3>
+              <p>
+                2nd-place Innovation Competition winner ($10K) built with $0 capital spend. Layered geospatial pipeline matching 14-day forecasts to active transit schedules.
+              </p>
+            </div>
+            <div class="work-foot">
+              <span class="work-stats">$0 spend · $40K–$80K/load avoided</span>
+              <span class="work-arrow">View layers &rarr;</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enterprise BI & Operating Model (Visual First) -->
+    <section class="band" id="approach">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Enterprise BI Platform</p>
+            <h2>Plan On-Time Performance &amp; Operating Model</h2>
+            <p class="case-sub">
+              Unified Qlik ecosystem for 80+ global customers supporting $40M+ in annual revenue, with carrier impact attribution and FMI overlays.
             </p>
-        </header>
+          </div>
+        </div>
 
-        <section class="grid md:grid-cols-4 gap-8 mb-40 border-y border-gray-800 py-16">
-            <div>
-                <span class="text-3xl font-light block mb-2">$40M+</span>
-                <span class="mono text-xs text-gray-500 uppercase">Revenue Supported</span>
-            </div>
-            <div>
-                <span class="text-3xl font-light block mb-2">500%</span>
-                <span class="mono text-xs text-gray-500 uppercase">BI Adoption Growth</span>
-            </div>
-            <div>
-                <span class="text-3xl font-light block mb-2">$1M+</span>
-                <span class="mono text-xs text-gray-500 uppercase">Monetization (Yr 1)</span>
-            </div>
-            <div>
-                <span class="text-3xl font-light block mb-2">40-50%</span>
-                <span class="mono text-xs text-gray-500 uppercase">SQL Optimization</span>
-            </div>
-        </section>
+        <div class="screenshot-wrap" style="margin-top: 0;" data-lightbox tabindex="0" role="button" aria-label="Zoom Enterprise BI Platform screenshot">
+          <img src="assets/img/bi_platform.png" alt="Enterprise BI Platform — Plan OTP with FMI Overlay and Carrier Impact">
+          <span class="zoom-label">Expand</span>
+        </div>
 
-        <section id="outputs" class="mb-40">
-            <h2 class="mono text-xs tracking-widest text-blue-500 uppercase mb-12">Strategic Outputs</h2>
-            <div class="grid md:grid-cols-2 gap-12">
-                
-                <div class="group cursor-pointer">
-                    <div class="aspect-video glass-card mb-6 overflow-hidden rounded-lg relative">
-                        <img src="bi_platform.png" alt="Enterprise BI Dashboard" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity duration-500">
-                    </div>
-                    <h3 class="text-xl mb-2">Enterprise BI Platform</h3>
-                    <p class="text-gray-500 text-sm leading-relaxed">
-                        A unified Qlik ecosystem for 80+ global customers. Harmonized disparate supply chain legs into a single shipping status dashboard, supporting over $40M in annual revenue.
-                    </p>
-                </div>
+        <div class="cols-3 case-section">
+          <div class="col-block">
+            <h3>01 · Analytics as a Product</h3>
+            <p>
+              Shifted focus from data availability to user outcome. Driving development from core customer use cases grew weekly active BI adoption by <strong>500%</strong>.
+            </p>
+          </div>
+          <div class="col-block">
+            <h3>02 · Insight Monetization</h3>
+            <p>
+              Packaged data insights into tiered Reporting-as-a-Service offerings—generating <strong>$1M+ in Year-1 ARR</strong>, alongside a carrier connectivity program generating <strong>$6M+ ARR</strong>.
+            </p>
+          </div>
+          <div class="col-block">
+            <h3>03 · Center of Excellence</h3>
+            <p>
+              Aligned 12+ engineers and analysts under a unified task board and GTD-style intake triage to balance daily operational support with multi-million dollar studies.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-                <div class="group cursor-pointer">
-                    <div class="aspect-video glass-card mb-6 overflow-hidden rounded-lg relative">
-                        <img src="weather_app.png" alt="Weather Risk App" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity duration-500">
-                    </div>
-                    <h3 class="text-xl mb-2">Weather Impact & Risk Application</h3>
-                    <p class="text-gray-500 text-sm leading-relaxed">
-                        Award-winning Tableau innovation utilizing predictive overlays to assess weather-related disruptions, allowing for real-time risk mitigation across the carrier network.
-                    </p>
-                </div>
-            </div>
-        </section>
-        
-        <section id="leadership" class="mb-40">
-            <h2 class="mono text-xs tracking-widest text-blue-500 uppercase mb-12">Thought Leadership</h2>
-            <div class="grid md:grid-cols-2 gap-8">
-                <div class="p-8 glass-card rounded-lg">
-                    <span class="mono text-xs text-blue-500 mb-2 block italic">Podcast Appearance</span>
-                    <h3 class="text-xl mb-3">Talking Logistics</h3>
-                    <p class="text-gray-500 text-sm mb-4">Featured guest discussing "Turning data into business value" and the evolution of supply chain analytics.</p>
-                </div>
-                <div class="p-8 glass-card rounded-lg">
-                    <span class="mono text-xs text-blue-500 mb-2 block italic">Industry Publication</span>
-                    <h3 class="text-xl mb-3">Road Freight Market Index</h3>
-                    <p class="text-gray-500 text-sm mb-4">Regular contributor of data-driven market insights and supply chain benchmarks for e2open.</p>
-                </div>
-            </div>
-        </section>
+    <!-- Thought Leadership -->
+    <section class="band band-subtle" id="media">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Industry Media</p>
+            <h2>Thought Leadership</h2>
+          </div>
+        </div>
 
-        <footer class="border-t border-gray-800 pt-16 flex flex-col md:flex-row justify-between items-start gap-8">
-            <div>
-                <h2 class="text-2xl mb-4 font-light">Available for strategic partnerships.</h2>
-                <p class="text-gray-500 mono text-sm">Hamilton, OH | sehusk11@gmail.com</p>
-            </div>
-        </footer>
-    </main>
+        <div class="cols-3">
+          <div class="col-block">
+            <h3>FreightWaves SONAR</h3>
+            <p>Featured guest discussing freight market benchmarks, rate/volume trends, and data-driven logistics decisions.</p>
+          </div>
+          <div class="col-block">
+            <h3>Talking Logistics</h3>
+            <p>Featured guest on "Turning data into business value" and how supply chain analytics teams evolve.</p>
+          </div>
+          <div class="col-block">
+            <h3>Road Freight Market Index</h3>
+            <p>Lead monthly analyst commentary built from $18B+ in domestic transportation spend data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>Stephen Husk</strong> · West Chester / Hamilton, OH</span>
+      <span><a href="mailto:sehusk11@gmail.com">sehusk11@gmail.com</a> · <a href="network-design.html">Network Design</a> · <a href="fleet-tours.html">Fleet &amp; Tours</a> · <a href="qlik-mcp.html">Qlik + MCP</a> · <a href="weather-risk.html">Weather Risk</a> · <a href="home-lab.html">Home Lab</a></span>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Expanded preview">
+    <div class="lightbox-content">
+      <div class="lightbox-top">
+        <span class="lightbox-title"></span>
+        <button class="lightbox-close" type="button">Close (Esc)</button>
+      </div>
+      <img src="" alt="">
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
 </body>
 </html>

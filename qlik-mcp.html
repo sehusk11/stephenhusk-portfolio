@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qlik + MCP — Stephen Husk</title>
+  <meta name="description" content="Governed natural language analytics via Qlik + MCP: impact numbers, live demos, architecture, and deployment.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">Stephen Husk</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="network-design.html">Network Design</a>
+        <a href="fleet-tours.html">Fleet &amp; Tours</a>
+        <a href="qlik-mcp.html" class="active">Qlik + MCP</a>
+        <a href="weather-risk.html">Weather Risk</a>
+        <a href="home-lab.html">Home Lab</a>
+        <a href="mailto:sehusk11@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Numbers First -->
+    <section class="band">
+      <div class="container">
+        <p class="kicker">Case Study 03 · Platform Architecture &amp; AI Enablement</p>
+        <h1>Governed Natural Language Analytics via MCP</h1>
+        <p class="lead">
+          A local MCP connects the user's AI tool to Qlik, using the user's existing authenticated session.
+        </p>
+
+        <div class="metric-strip" aria-label="Qlik MCP impact metrics">
+          <div class="metric-item">
+            <span class="metric-val">500%</span>
+            <span class="metric-label">Active BI Adoption</span>
+            <span class="metric-sub">Weekly active platform growth</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-val">$0</span>
+            <span class="metric-label">Host Token Cost</span>
+            <span class="metric-sub">BYO LLM client architecture</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-val">8K–10K</span>
+            <span class="metric-label">Target Analyst Hrs Saved/Yr</span>
+            <span class="metric-sub">Self-service ad-hoc Q&amp;A</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Live Demos -->
+    <section class="band band-subtle" id="demos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Live Demos</p>
+            <h2>From Governed Qlik Query to Executive Output</h2>
+          </div>
+        </div>
+
+        <div class="cols-2">
+          <div>
+            <h3>Part 1 · Natural Language Qlik Query</h3>
+            <p class="case-sub" style="margin-bottom: 12px;">
+              Ask a question about your logistics network and get governed answers in seconds.
+            </p>
+            <div class="video-frame" data-video-cues='[{"t":0,"text":"Connect to your governed BI app via local MCP."},{"t":4,"text":"Ask AI a question about your logistics network."},{"t":9,"text":"Get governed results in seconds."}]'>
+              <video controls preload="metadata">
+                <source src="assets/video/mcp-query-demo.mp4" type="video/mp4">
+              </video>
+              <div class="caption-bar">
+                <div class="caption-live"><span class="caption-time">0:00</span><span class="caption-text">Connect to your governed BI app via local MCP.</span></div>
+                <div class="caption-steps" aria-label="Jump to step"></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3>Part 2 · Multi-Tool Output (Qlik &rarr; PowerPoint)</h3>
+            <p class="case-sub" style="margin-bottom: 12px;">
+              Turn governed BI results directly into an executive slide in the same session.
+            </p>
+            <div class="video-frame" data-video-cues='[{"t":0,"text":"Ask AI to turn those results into an executive slide."},{"t":16,"text":"AI builds the PowerPoint slide from the governed data (4x)."},{"t":26,"text":"Review the finished slide, ready to share."}]'>
+              <video controls preload="metadata">
+                <source src="assets/video/mcp-slide-demo.mp4" type="video/mp4">
+              </video>
+              <div class="caption-bar">
+                <div class="caption-live"><span class="caption-time">0:00</span><span class="caption-text">Ask AI to turn those results into an executive slide.</span></div>
+                <div class="caption-steps" aria-label="Jump to step"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Architecture -->
+    <section class="band" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">System Design</p>
+            <h2>Natural Language Analytics Architecture</h2>
+          </div>
+        </div>
+
+        <div class="figure-box" style="margin-top: 0;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 600" role="img" aria-labelledby="arch-title arch-desc" style="min-width: 760px;">
+            <title id="arch-title">User AI tool, local MCP, and Qlik app context layers</title>
+            <desc id="arch-desc">The user's AI tool exchanges tool requests and results with a local Qlik MCP. The MCP makes standard tools available and piggybacks on the user's authenticated Qlik session to access apps. Every Qlik app has its own context layer containing fields, definitions, measures, and a constitution.</desc>
+            <defs>
+              <marker id="arch-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#4e74b6"/></marker>
+              <marker id="arch-back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#4e74b6"/></marker>
+              <marker id="arch-session-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#947035"/></marker>
+            </defs>
+            <rect fill="#f5f8fd" stroke="#d5dfed" stroke-width="1.5" x="16" y="20" width="580" height="560" rx="18"/>
+            <text font-size="19" font-weight="650" fill="#182b44" x="40" y="57">User's environment</text>
+            <text font-size="14" fill="#51647c" x="40" y="82">MCP runs locally to the user</text>
+            <rect fill="#f2faf6" stroke="#c9e5d5" stroke-width="1.5" x="766" y="20" width="378" height="560" rx="18"/>
+            <text font-size="19" font-weight="650" fill="#182b44" x="790" y="57">Qlik</text>
+            <text font-size="14" fill="#51647c" x="790" y="82">Each app has its own context layer</text>
+            <rect fill="#ffffff" stroke="#cbd8e9" stroke-width="1.5" x="40" y="185" width="200" height="125" rx="13"/>
+            <text font-size="19" font-weight="650" fill="#182b44" x="140" y="233" text-anchor="middle">User's AI tool</text>
+            <text font-size="14" fill="#51647c" x="140" y="263" text-anchor="middle">Calls MCP tools</text>
+            <rect fill="#ffffff" stroke="#cbd8e9" stroke-width="1.5" x="358" y="175" width="214" height="145" rx="13"/>
+            <text font-size="19" font-weight="650" fill="#182b44" x="465" y="218" text-anchor="middle">Local Qlik MCP</text>
+            <text font-size="14" fill="#51647c" x="465" y="249" text-anchor="middle">Makes standard tools</text>
+            <text font-size="14" fill="#51647c" x="465" y="271" text-anchor="middle">available to the AI tool</text>
+            <path fill="none" stroke="#4e74b6" stroke-width="2" marker-start="url(#arch-back)" marker-end="url(#arch-arrow)" d="M242 248 H355"/>
+            <text font-size="14" font-weight="600" fill="#51647c" x="299" y="211" text-anchor="middle">Tool requests</text>
+            <text font-size="14" font-weight="600" fill="#51647c" x="299" y="231" text-anchor="middle">&amp; results</text>
+            <rect x="334" y="427" width="238" height="106" rx="13" fill="#fff9ed" stroke="#e3d2b2" stroke-width="1.5"/>
+            <text font-size="19" font-weight="650" fill="#182b44" x="453" y="464" text-anchor="middle">User's authenticated</text>
+            <text font-size="19" font-weight="650" fill="#182b44" x="453" y="490" text-anchor="middle">Qlik session</text>
+            <text font-size="14" fill="#51647c" x="453" y="515" text-anchor="middle">Existing signed-in session</text>
+            <path fill="none" stroke="#947035" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arch-session-arrow)" d="M465 321 V424"/>
+            <text font-size="14" font-weight="600" fill="#51647c" x="450" y="367" text-anchor="end">Piggybacks on</text>
+            <text font-size="14" font-weight="600" fill="#51647c" x="450" y="388" text-anchor="end">user's session</text>
+            <path fill="none" stroke="#4e74b6" stroke-width="2" marker-start="url(#arch-back)" marker-end="url(#arch-arrow)" d="M574 248 H658 V218 H788"/>
+            <path fill="none" stroke="#4e74b6" stroke-width="2" marker-start="url(#arch-back)" marker-end="url(#arch-arrow)" d="M574 274 H688 V441 H788"/>
+            <text font-size="14" font-weight="600" fill="#51647c" x="663" y="144" text-anchor="middle">Qlik app access</text>
+            <text font-size="14" fill="#51647c" x="663" y="165" text-anchor="middle">via user's session</text>
+            <rect fill="#ffffff" stroke="#b9d9c6" stroke-width="1.5" x="790" y="112" width="330" height="198" rx="12"/>
+            <text font-size="19" font-weight="650" fill="#182b44" x="810" y="143">App 1</text>
+            <rect fill="#f0f8f3" stroke="#d1e5d8" x="807" y="161" width="296" height="131" rx="9"/>
+            <text font-size="14" font-weight="600" fill="#51647c" x="823" y="187">Context layer</text>
+            <rect fill="#ffffff" stroke="#c9dfd1" x="823" y="201" width="120" height="32" rx="6"/><text font-size="14" fill="#286345" x="883" y="222" text-anchor="middle">Fields</text>
+            <rect fill="#ffffff" stroke="#c9dfd1" x="955" y="201" width="132" height="32" rx="6"/><text font-size="14" fill="#286345" x="1021" y="222" text-anchor="middle">Definitions</text>
+            <rect fill="#ffffff" stroke="#c9dfd1" x="823" y="245" width="120" height="32" rx="6"/><text font-size="14" fill="#286345" x="883" y="266" text-anchor="middle">Measures</text>
+            <rect fill="#ffffff" stroke="#c9dfd1" x="955" y="245" width="132" height="32" rx="6"/><text font-size="14" fill="#286345" x="1021" y="266" text-anchor="middle">Constitution</text>
+            <rect fill="#ffffff" stroke="#b9d9c6" stroke-width="1.5" x="790" y="335" width="330" height="198" rx="12"/>
+            <text font-size="19" font-weight="650" fill="#182b44" x="810" y="366">App 2</text>
+            <rect fill="#f0f8f3" stroke="#d1e5d8" x="807" y="384" width="296" height="131" rx="9"/>
+            <text font-size="14" font-weight="600" fill="#51647c" x="823" y="410">Context layer</text>
+            <rect fill="#ffffff" stroke="#c9dfd1" x="823" y="424" width="120" height="32" rx="6"/><text font-size="14" fill="#286345" x="883" y="445" text-anchor="middle">Fields</text>
+            <rect fill="#ffffff" stroke="#c9dfd1" x="955" y="424" width="132" height="32" rx="6"/><text font-size="14" fill="#286345" x="1021" y="445" text-anchor="middle">Definitions</text>
+            <rect fill="#ffffff" stroke="#c9dfd1" x="823" y="468" width="120" height="32" rx="6"/><text font-size="14" fill="#286345" x="883" y="489" text-anchor="middle">Measures</text>
+            <rect fill="#ffffff" stroke="#c9dfd1" x="955" y="468" width="132" height="32" rx="6"/><text font-size="14" fill="#286345" x="1021" y="489" text-anchor="middle">Constitution</text>
+            <text font-size="14" fill="#51647c" x="955" y="559" text-anchor="middle">Same pattern for every Qlik app</text>
+          </svg>
+        </div>
+        <div class="legend">
+          <span><i class="swatch" aria-hidden="true"></i>Requests and results</span>
+          <span><i class="swatch dashed" aria-hidden="true"></i>Uses existing authentication</span>
+        </div>
+        <p class="figure-caption">
+          The <strong>MCP provides standard tools</strong>; each <strong>Qlik app provides its context</strong>: fields, definitions, measures, and a constitution. The MCP runs locally and piggybacks on the user's authenticated Qlik session.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. Deployment & Distribution -->
+    <section class="band band-subtle" id="deployment">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Distribution &amp; Telemetry</p>
+            <h2>MCP Deployment Architecture</h2>
+          </div>
+        </div>
+
+        <div class="figure-box" style="margin-top: 0;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 690" role="img" aria-labelledby="dep-title dep-desc" style="min-width: 820px;">
+            <title id="dep-title">GitHub to Azure Blob Storage to local MCP installations</title>
+            <desc id="dep-desc">A GitHub repository publishes a built and signed MCP release to Azure Blob Storage. Each user's local MCP uses a rotating read SAS credential to check for new versions. Blob storage delivers verified updates silently, including refreshed SAS credentials. Users' MCPs send batched telemetry to a separate blob container with a separate append-only credential.</desc>
+            <defs>
+              <marker id="dep-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6479c6"/></marker>
+              <marker id="dep-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2e9b72"/></marker>
+              <marker id="dep-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ca9231"/></marker>
+              <marker id="dep-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#458cba"/></marker>
+              <pattern id="dep-dots" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#dce6ee"/></pattern>
+            </defs>
+            <rect width="1320" height="690" fill="url(#dep-dots)"/>
+            <rect x="0" y="0" width="1320" height="95" fill="white"/>
+            <text font-size="23" font-weight="700" fill="#19334a" x="165" y="75" text-anchor="middle">GitHub</text>
+            <text font-size="15" fill="#64788b" x="165" y="101" text-anchor="middle">Your MCP source</text>
+            <rect x="55" y="190" width="220" height="255" rx="17" fill="#f7f7fe" stroke="#cdd2ed" stroke-width="2"/>
+            <rect x="55" y="190" width="220" height="46" rx="17" fill="#e9eafa"/>
+            <rect x="55" y="213" width="220" height="23" fill="#e9eafa"/>
+            <circle cx="74" cy="212" r="4" fill="#a2add6"/><circle cx="88" cy="212" r="4" fill="#a2add6"/><circle cx="102" cy="212" r="4" fill="#a2add6"/>
+            <text font-family="Consolas,monospace" font-size="15" fill="#4f6980" x="165" y="274" text-anchor="middle">mcp / servers</text>
+            <g stroke="#7686c4" stroke-width="3" fill="white"><path d="M104 323V376Q104 394 122 394H189" fill="none"/><path d="M104 342H189" fill="none"/><circle cx="104" cy="319" r="8"/><circle cx="190" cy="342" r="8"/><circle cx="190" cy="394" r="8"/></g>
+            <text font-size="13" fill="#64788b" x="165" y="423" text-anchor="middle">Versioned MCP packages</text>
+            <path stroke="#6479c6" stroke-width="3" fill="none" marker-end="url(#dep-purple)" d="M277 313H450"/>
+            <rect x="292" y="262" width="145" height="30" rx="15" fill="#eeeffa"/>
+            <text font-size="14" font-weight="600" x="365" y="282" text-anchor="middle" fill="#6575b7">Build · Sign</text>
+            <text font-size="16" font-weight="650" fill="#274662" x="365" y="348" text-anchor="middle">Publish release</text>
+            <text font-size="23" font-weight="700" fill="#19334a" x="615" y="75" text-anchor="middle">Azure Blob Storage</text>
+            <text font-size="15" fill="#64788b" x="615" y="101" text-anchor="middle">The distribution hub</text>
+            <path d="M471 203C430 199 423 133 470 122C478 72 548 67 567 111C612 89 653 111 657 146C700 130 743 156 744 194C786 207 781 261 739 270H476C435 269 435 218 471 203Z" transform="translate(0 62)" fill="#edf7ff" stroke="#bfd8e9" stroke-width="2"/>
+            <rect x="452" y="234" width="326" height="314" rx="22" fill="#f0f7fc" stroke="#bfd8e9" stroke-width="2"/>
+            <rect x="473" y="258" width="284" height="136" rx="13" fill="white" stroke="#cae3d7" stroke-width="1.5"/>
+            <g transform="translate(489 281)" stroke="#3d9973" stroke-width="2" fill="none"><path d="M0 7L13 0L26 7V24L13 32L0 24Z"/><path d="M0 7L13 15L26 7M13 15V32"/></g>
+            <text font-size="16" font-weight="650" fill="#274662" x="530" y="289">Release packages</text>
+            <text font-size="13" fill="#64788b" x="530" y="311">Latest version + signed update</text>
+            <rect x="489" y="337" width="251" height="35" rx="8" fill="#edf8f2"/>
+            <text font-size="14" font-weight="600" x="615" y="360" text-anchor="middle" fill="#37855f">Includes refreshed SAS credentials</text>
+            <rect x="473" y="416" width="284" height="108" rx="13" fill="white" stroke="#c7ddeb" stroke-width="1.5"/>
+            <g transform="translate(491 443)" fill="none" stroke="#458cba" stroke-width="2"><ellipse cx="12" cy="5" rx="12" ry="5"/><path d="M0 5V26C0 33 24 33 24 26V5M0 15C0 22 24 22 24 15"/></g>
+            <text font-size="16" font-weight="650" fill="#274662" x="530" y="450">Usage telemetry</text>
+            <text font-size="13" fill="#64788b" x="530" y="475">Separate container</text>
+            <text font-size="13" fill="#64788b" x="530" y="498">Tool · version · timing · outcome</text>
+            <text font-size="23" font-weight="700" fill="#19334a" x="1125" y="75" text-anchor="middle">Users' computers</text>
+            <text font-size="15" fill="#64788b" x="1125" y="101" text-anchor="middle">MCP runs locally on each device</text>
+            <rect x="1054" y="174" width="210" height="147" rx="12" fill="#edf2f7" stroke="#d5e0e9" stroke-width="2"/>
+            <rect x="1029" y="191" width="210" height="147" rx="12" fill="#f5f8fa" stroke="#cbd9e4" stroke-width="2"/>
+            <rect x="1000" y="211" width="230" height="169" rx="13" fill="#203c56"/>
+            <rect x="1010" y="221" width="210" height="146" rx="6" fill="#f7fbfd"/>
+            <rect x="1033" y="249" width="164" height="82" rx="12" fill="#e6f4ec" stroke="#b5d8c4"/>
+            <g transform="translate(1096 261)" stroke="#368960" stroke-width="2" fill="none"><path d="M0 10L18 0L36 10V31L18 41L0 31Z"/><path d="M0 10L18 21L36 10M18 21V41"/></g>
+            <text font-size="14" font-weight="600" x="1115" y="352" text-anchor="middle" fill="#2b7352">Local MCP</text>
+            <path d="M990 380H1240L1254 397Q1254 405 1243 405H987Q976 405 976 397Z" fill="#bccddb"/>
+            <path d="M1084 381H1146L1141 388H1089Z" fill="#91a9bd"/>
+            <rect x="1000" y="436" width="230" height="50" rx="12" fill="#fff7e6" stroke="#ebd5a9"/>
+            <g transform="translate(1016 449)" fill="none" stroke="#be8726" stroke-width="2.5"><circle cx="7" cy="10" r="6"/><path d="M13 10H29M22 10V16M28 10V15"/></g>
+            <text font-size="14" font-weight="600" x="1128" y="467" text-anchor="middle" fill="#986c24">Rotating read SAS</text>
+            <text font-size="13" fill="#64788b" x="1115" y="512" text-anchor="middle">Same setup for every user</text>
+            <path stroke="#ca9231" stroke-width="2.5" stroke-dasharray="7 6" fill="none" marker-end="url(#dep-gold)" d="M997 254H782"/>
+            <text font-size="16" font-weight="650" fill="#274662" x="889" y="219" text-anchor="middle">Check for new version</text>
+            <text font-size="13" fill="#64788b" x="889" y="240" text-anchor="middle">Using local SAS credential</text>
+            <path stroke="#2e9b72" stroke-width="3" fill="none" marker-end="url(#dep-green)" d="M782 329H997"/>
+            <text font-size="16" font-weight="650" fill="#274662" x="889" y="365" text-anchor="middle">Silent update</text>
+            <text font-size="13" fill="#64788b" x="889" y="388" text-anchor="middle">Verified download + install</text>
+            <path stroke="#458cba" stroke-width="3" fill="none" marker-end="url(#dep-blue)" d="M1115 529V570Q1115 587 1098 587H820Q796 587 796 563V471H760"/>
+            <rect x="860" y="561" width="201" height="51" rx="11" fill="white"/>
+            <text font-size="16" font-weight="650" fill="#274662" x="960" y="583" text-anchor="middle">Telemetry back to blob</text>
+            <text font-size="13" fill="#64788b" x="960" y="603" text-anchor="middle">Separate create / append SAS</text>
+            <rect x="55" y="515" width="300" height="67" rx="12" fill="#f8f9fc" stroke="#e2e8f0"/>
+            <text font-size="16" font-weight="650" fill="#274662" x="75" y="542">SAS rotation travels with updates</text>
+            <text font-size="13" fill="#64788b" x="75" y="565">Active installs receive refreshed credentials.</text>
+            <text font-size="13" fill="#64788b" x="660" y="656" text-anchor="middle">Central releases out. Local telemetry back. No GitHub access needed on users' devices.</text>
+          </svg>
+        </div>
+        <div class="legend">
+          <span><i class="swatch purple" aria-hidden="true"></i>Publish</span>
+          <span><i class="swatch gold" aria-hidden="true"></i>Version check</span>
+          <span><i class="swatch green" aria-hidden="true"></i>Silent update</span>
+          <span><i class="swatch sky" aria-hidden="true"></i>Telemetry</span>
+        </div>
+        <p class="figure-caption">
+          Publish centrally. Users receive updates silently. Usage telemetry flows back. Compatible source updates install silently and activate on the next MCP restart. Release and telemetry containers are separate.
+        </p>
+      </div>
+    </section>
+
+    <section class="band" style="padding: 28px 0;">
+      <div class="container page-nav">
+        <a class="nav-btn" href="fleet-tours.html">&larr; Fleet &amp; Tours</a>
+        <a class="nav-btn" href="weather-risk.html">Next: Weather Risk &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>Stephen Husk</strong> · West Chester / Hamilton, OH</span>
+      <span><a href="mailto:sehusk11@gmail.com">sehusk11@gmail.com</a> · <a href="index.html">Overview</a> · <a href="network-design.html">Network Design</a> · <a href="fleet-tours.html">Fleet &amp; Tours</a> · <a href="weather-risk.html">Weather Risk</a></span>
+    </div>
+  </footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
