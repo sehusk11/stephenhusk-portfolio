@@ -187,9 +187,26 @@ p:last-child {
 
 .lead {
   font-size: 18px;
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--ink-body);
-  max-width: 720px;
+  max-width: 740px;
+}
+
+.role-box {
+  margin-top: 24px;
+  padding: 14px 18px;
+  background: var(--bg-subtle);
+  border-left: 3px solid var(--blue-600);
+  border-radius: 0 4px 4px 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-body);
+  max-width: 820px;
+}
+
+.role-box strong {
+  color: var(--blue-900);
+  margin-right: 6px;
 }
 
 .meta-line {
@@ -359,13 +376,14 @@ p:last-child {
 
 .clean-list {
   margin: 0;
-  padding-left: 18px;
+  padding-left: 20px;
   color: var(--ink-body);
-  font-size: 15px;
+  font-size: 15.5px;
+  line-height: 1.72;
 }
 
 .clean-list li + li {
-  margin-top: 8px;
+  margin-top: 12px;
 }
 
 .clean-list strong {
