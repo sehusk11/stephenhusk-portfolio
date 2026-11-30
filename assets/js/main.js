@@ -64,6 +64,23 @@
     });
   });
 
+  /* --- Autoplay Demo Videos When Scrolled Into View --- */
+  var autoVideos = Array.prototype.slice.call(document.querySelectorAll('video[data-autoplay-in-view]'));
+  if (autoVideos.length && 'IntersectionObserver' in window) {
+    var vidObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var v = entry.target;
+        if (entry.isIntersecting) {
+          v.play().catch(function () {});
+        } else if (!v.paused) {
+          v.pause();
+        }
+      });
+    }, { threshold: 0.35 });
+
+    autoVideos.forEach(function (v) { vidObserver.observe(v); });
+  }
+
   /* --- Screenshot Lightbox for Video Interviews --- */
   var lightbox = document.getElementById('lightbox');
   if (!lightbox) return;
