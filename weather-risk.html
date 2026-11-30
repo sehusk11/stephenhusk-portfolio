@@ -18,7 +18,6 @@
         <a href="qlik-mcp.html">Qlik + MCP</a>
         <a href="weather-risk.html" class="active">Weather Risk</a>
         <a href="home-lab.html">Home Lab</a>
-        <a href="mailto:sehusk11@gmail.com">Contact</a>
       </nav>
     </div>
   </header>
@@ -74,39 +73,39 @@
       </div>
     </section>
 
-    <!-- Details Below: Four Analysis Layers + Real Geospatial Layer Maps -->
+    <!-- Details Below: 5-Step Pipeline + Geospatial Visuals -->
     <section class="band">
       <div class="container">
         <div class="section-head">
           <div>
             <p class="kicker">How It Works</p>
-            <h2>Geospatial Analysis Layers</h2>
-            <p class="case-sub">Four layers running continuously to match ~100K shipments/hour against forecasted weather hazards (addressing 20% winter storm OTD risk).</p>
+            <h2>Five-Step Risk Pipeline</h2>
+            <p class="case-sub">Combining a pre-scored spatial weather grid with a one-time-per-route waypoint cache allows the engine to evaluate ~100K shipments every hour (addressing 20% winter storm OTD risk).</p>
           </div>
         </div>
 
         <div class="cols-3" style="margin-bottom: 28px;">
           <div>
-            <span class="layer-id">Layer 01</span>
-            <h3>Spatial Weather Grid</h3>
-            <div class="screenshot-wrap" style="margin-top: 8px;" data-lightbox tabindex="0" role="button" aria-label="Expand Spatial Weather Grid map">
-              <img src="assets/img/weather-layer1-grid.png" alt="Layer 01: US Spatial Weather Grid partitioned into lat/long regions">
+            <span class="layer-id">Visual · Grid</span>
+            <h3>US Weather Grid</h3>
+            <div class="screenshot-wrap" style="margin-top: 8px;" data-lightbox tabindex="0" role="button" aria-label="Expand US Weather Grid map">
+              <img src="assets/img/weather-layer1-grid.png" alt="US Spatial Weather Grid partitioned into lat/long regions">
               <span class="zoom-label">Expand</span>
             </div>
           </div>
           <div>
-            <span class="layer-id">Layer 02</span>
-            <h3>Forecasted Hazard Overlay</h3>
-            <div class="screenshot-wrap" style="margin-top: 8px;" data-lightbox tabindex="0" role="button" aria-label="Expand Forecasted Hazard Overlay map">
-              <img src="assets/img/weather-layer2-storm.png" alt="Layer 02: Forecasted Storm Risk Heatmap across US grid regions">
+            <span class="layer-id">Visual · Forecast</span>
+            <h3>Forecasted Storm Intensity</h3>
+            <div class="screenshot-wrap" style="margin-top: 8px;" data-lightbox tabindex="0" role="button" aria-label="Expand Forecasted Storm Intensity map">
+              <img src="assets/img/weather-layer2-storm.png" alt="Forecasted Storm Risk Heatmap across US grid regions">
               <span class="zoom-label">Expand</span>
             </div>
           </div>
           <div>
-            <span class="layer-id">Layer 03</span>
-            <h3>Passthrough Waypoint Matching</h3>
-            <div class="screenshot-wrap" style="margin-top: 8px;" data-lightbox tabindex="0" role="button" aria-label="Expand Passthrough Waypoint Matching map">
-              <img src="assets/img/weather-layer3-waypoints.png" alt="Layer 03: Shipment path with interpolated waypoints intersecting weather risk cells">
+            <span class="layer-id">Visual · Routing</span>
+            <h3>Sample Route Waypoints</h3>
+            <div class="screenshot-wrap" style="margin-top: 8px;" data-lightbox tabindex="0" role="button" aria-label="Expand Sample Route Waypoints map">
+              <img src="assets/img/weather-layer3-waypoints.png" alt="Shipment path with cached intermediate waypoints intersecting weather risk cells">
               <span class="zoom-label">Expand</span>
             </div>
           </div>
@@ -115,7 +114,7 @@
         <div class="layers-stack">
           <div class="layer-row">
             <div>
-              <span class="layer-id">Layer 01</span>
+              <span class="layer-id">Step 01</span>
               <span class="layer-title">Spatial Weather Grid</span>
             </div>
             <p class="layer-desc">
@@ -126,29 +125,40 @@
 
           <div class="layer-row">
             <div>
-              <span class="layer-id">Layer 02</span>
-              <span class="layer-title">Shipment Waypoint Engine</span>
-            </div>
-            <p class="layer-desc">
-              Processes approximately <strong>100,000 active shipments every hour</strong>—interpolating intermediate waypoints along each origin-to-destination path and estimating passthrough timestamps from TMS transit-time rules.
-            </p>
-            <div class="layer-stat">~100K shipments / hour</div>
-          </div>
-
-          <div class="layer-row">
-            <div>
-              <span class="layer-id">Layer 03</span>
+              <span class="layer-id">Step 02</span>
               <span class="layer-title">Hazard &amp; Severity Scoring</span>
             </div>
             <p class="layer-desc">
-              Intersects each shipment's projected passthrough window with active regional weather alerts (winter storms, freeze, extreme heat) and classifies load risk severity (Major, Moderate, None).
+              Evaluates forecasted weather across every grid cell for winter storms, freeze, and extreme heat, pre-scoring regional risk severity (Major, Moderate, None) across the forecast window.
             </p>
             <div class="layer-stat">Major / Moderate / None</div>
           </div>
 
           <div class="layer-row">
             <div>
-              <span class="layer-id">Layer 04</span>
+              <span class="layer-id">Step 03</span>
+              <span class="layer-title">Route Waypoint Cache</span>
+            </div>
+            <p class="layer-desc">
+              Generates intermediate lat/long waypoints along each unique origin-to-destination lane one time for new routes and caches them—eliminating repeated geospatial routing calculations.
+            </p>
+            <div class="layer-stat">Computed once per route</div>
+          </div>
+
+          <div class="layer-row">
+            <div>
+              <span class="layer-id">Step 04</span>
+              <span class="layer-title">Hourly Shipment Matching</span>
+            </div>
+            <p class="layer-desc">
+              Combining the pre-scored weather grid with the cached route waypoints enables processing approximately <strong>100,000 active shipments every hour</strong>—projecting passthrough times from TMS transit rules and flagging loads intersecting active hazard zones.
+            </p>
+            <div class="layer-stat">~100K shipments / hour</div>
+          </div>
+
+          <div class="layer-row">
+            <div>
+              <span class="layer-id">Step 05</span>
               <span class="layer-title">Control Tower &amp; Planner Views</span>
             </div>
             <p class="layer-desc">
