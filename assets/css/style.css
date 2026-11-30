@@ -635,6 +635,72 @@ p:last-child {
   color: #fff;
 }
 
+/* ---------- Embedded YouTube & Article Previews ---------- */
+.embed-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #0f2137;
+  margin-top: 10px;
+}
+
+.embed-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.article-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 24px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: inherit;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.article-card:hover {
+  border-color: var(--blue-600);
+  background: var(--bg-subtle);
+  color: inherit;
+}
+
+.article-pub {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: var(--blue-600);
+  margin-bottom: 6px;
+}
+
+.article-card h3 {
+  font-size: 18px;
+  color: var(--blue-900);
+  margin-bottom: 8px;
+}
+
+.article-card p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-body);
+}
+
+.article-link {
+  margin-top: 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--blue-600);
+}
+
 /* ---------- Data Table ---------- */
 .table-wrap {
   overflow-x: auto;
