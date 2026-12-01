@@ -189,7 +189,7 @@
         <div class="figure-box" style="margin-top: 0;">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 690" role="img" aria-labelledby="dep-title dep-desc" style="min-width: 820px;">
             <title id="dep-title">GitHub to Azure Blob Storage to local MCP installations</title>
-            <desc id="dep-desc">A GitHub repository publishes a built and signed MCP release to Azure Blob Storage. Each user's local MCP uses a rotating read SAS credential to check for new versions. Blob storage delivers verified updates silently, including refreshed SAS credentials. Users' MCPs send batched telemetry to a separate blob container with a separate append-only credential.</desc>
+            <desc id="dep-desc">A GitHub repository publishes a built and signed MCP release to Azure Blob Storage. Each user's local MCP uses a rotating scoped read token to check for new versions. Blob storage delivers verified updates silently, including refreshed access tokens. Users' MCPs send batched telemetry to a separate blob container with a separate append-only token.</desc>
             <defs>
               <marker id="dep-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6479c6"/></marker>
               <marker id="dep-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2e9b72"/></marker>
@@ -221,7 +221,7 @@
             <text font-size="16" font-weight="650" fill="#274662" x="530" y="289">Release packages</text>
             <text font-size="13" fill="#64788b" x="530" y="311">Latest version + signed update</text>
             <rect x="489" y="337" width="251" height="35" rx="8" fill="#edf8f2"/>
-            <text font-size="14" font-weight="600" x="615" y="360" text-anchor="middle" fill="#37855f">Includes refreshed SAS credentials</text>
+            <text font-size="14" font-weight="600" x="615" y="360" text-anchor="middle" fill="#37855f">Includes refreshed access tokens</text>
             <rect x="473" y="416" width="284" height="108" rx="13" fill="white" stroke="#c7ddeb" stroke-width="1.5"/>
             <g transform="translate(491 443)" fill="none" stroke="#458cba" stroke-width="2"><ellipse cx="12" cy="5" rx="12" ry="5"/><path d="M0 5V26C0 33 24 33 24 26V5M0 15C0 22 24 22 24 15"/></g>
             <text font-size="16" font-weight="650" fill="#274662" x="530" y="450">Usage telemetry</text>
@@ -240,20 +240,20 @@
             <path d="M1084 381H1146L1141 388H1089Z" fill="#91a9bd"/>
             <rect x="1000" y="436" width="230" height="50" rx="12" fill="#fff7e6" stroke="#ebd5a9"/>
             <g transform="translate(1016 449)" fill="none" stroke="#be8726" stroke-width="2.5"><circle cx="7" cy="10" r="6"/><path d="M13 10H29M22 10V16M28 10V15"/></g>
-            <text font-size="14" font-weight="600" x="1128" y="467" text-anchor="middle" fill="#986c24">Rotating read SAS</text>
+            <text font-size="14" font-weight="600" x="1128" y="467" text-anchor="middle" fill="#986c24">Scoped read token</text>
             <text font-size="13" fill="#64788b" x="1115" y="512" text-anchor="middle">Same setup for every user</text>
             <path stroke="#ca9231" stroke-width="2.5" stroke-dasharray="7 6" fill="none" marker-end="url(#dep-gold)" d="M997 254H782"/>
             <text font-size="16" font-weight="650" fill="#274662" x="889" y="219" text-anchor="middle">Check for new version</text>
-            <text font-size="13" fill="#64788b" x="889" y="240" text-anchor="middle">Using local SAS credential</text>
+            <text font-size="13" fill="#64788b" x="889" y="240" text-anchor="middle">Using local read token</text>
             <path stroke="#2e9b72" stroke-width="3" fill="none" marker-end="url(#dep-green)" d="M782 329H997"/>
             <text font-size="16" font-weight="650" fill="#274662" x="889" y="365" text-anchor="middle">Silent update</text>
             <text font-size="13" fill="#64788b" x="889" y="388" text-anchor="middle">Verified download + install</text>
             <path stroke="#458cba" stroke-width="3" fill="none" marker-end="url(#dep-blue)" d="M1115 529V570Q1115 587 1098 587H820Q796 587 796 563V471H760"/>
             <rect x="860" y="561" width="201" height="51" rx="11" fill="white"/>
             <text font-size="16" font-weight="650" fill="#274662" x="960" y="583" text-anchor="middle">Telemetry back to blob</text>
-            <text font-size="13" fill="#64788b" x="960" y="603" text-anchor="middle">Separate create / append SAS</text>
+            <text font-size="13" fill="#64788b" x="960" y="603" text-anchor="middle">Separate append-only token</text>
             <rect x="55" y="515" width="300" height="67" rx="12" fill="#f8f9fc" stroke="#e2e8f0"/>
-            <text font-size="16" font-weight="650" fill="#274662" x="75" y="542">SAS rotation travels with updates</text>
+            <text font-size="16" font-weight="650" fill="#274662" x="75" y="542">Token rotation travels with updates</text>
             <text font-size="13" fill="#64788b" x="75" y="565">Active installs receive refreshed credentials.</text>
             <text font-size="13" fill="#64788b" x="660" y="656" text-anchor="middle">Central releases out. Local telemetry back. No GitHub access needed on users' devices.</text>
           </svg>
